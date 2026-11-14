@@ -15,6 +15,9 @@ const (
 	MarkEOF       = '~'
 	MarkEOF_WIDTH = 1
 	MarkContinue  = '⁃'
+
+	Ellipsis       = '…'
+	Ellipsis_WIDTH = 2
 )
 
 const (
@@ -37,6 +40,33 @@ func RestoreTerminalAttributes() {
 	)
 }
 
+// Backgrounds drawn on top of the default style.
+var (
+	ColorDefaultBackground = tcell.NewRGBColor(
+		DefaultColorBackgroundRed,
+		DefaultColorBackgroundGreen,
+		DefaultColorBackgroundBlue,
+	)
+
+	// The logical row that has the cursor.
+	ColorCursorLineBackground = tcell.NewRGBColor(46, 50, 62)
+	// The same row, in the area beyond the recommended column width.
+	ColorCursorLineColumnOverBackground = tcell.NewRGBColor(66, 30, 56)
+	// The line number of the cursor row.
+	ColorCursorLineNumberBackground = tcell.NewRGBColor(70, 70, 70)
+
+	// Spaces and tabs at the end of a line.
+	ColorTrailingWhitespaceBackground = tcell.NewRGBColor(120, 36, 36)
+
+	// Marks. The newest mark of the file is drawn in another color.
+	ColorMarkBackground     = tcell.NewRGBColor(52, 60, 150)
+	ColorLastMarkBackground = tcell.NewRGBColor(176, 120, 0)
+
+	// The cursors of the multicursor mode.
+	ColorMultiCursorForeground = tcell.NewRGBColor(0, 0, 0)
+	ColorMultiCursorBackground = tcell.NewRGBColor(0, 190, 190)
+)
+
 var (
 	// --- Basic styles ---
 	ColorDefault = tcell.StyleDefault.
@@ -50,7 +80,7 @@ var (
 			DefaultColorBackgroundGreen,
 			DefaultColorBackgroundBlue,
 		)).
-		Underline(tcell.NewRGBColor(124, 124, 124)) // Cursor row
+		Underline(tcell.NewRGBColor(124, 124, 124)) // Underline color. The cursor row is no longer underlined (see ColorCursorLineBackground)
 
 	ColorColumnLimitOverflowBackground = tcell.NewRGBColor(44, 10, 33)
 
@@ -156,6 +186,10 @@ var (
 	ColorFind                = ColorDefault.Foreground(tcell.NewRGBColor(255, 0, 0))
 	ColorSearchFound         = ColorDefault.Background(tcell.NewRGBColor(0, 100, 0))
 	ColorSearchFoundOnCursor = ColorDefault.Background(tcell.NewRGBColor(255, 69, 0))
+
+	// --- Marks (the Color of the spans in highlight.LayerMark) ---
+	ColorMark     = ColorDefault.Background(ColorMarkBackground)
+	ColorLastMark = ColorDefault.Background(ColorLastMarkBackground)
 )
 
 // --- Colors by node type (syntax highlighting) ---
