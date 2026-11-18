@@ -117,13 +117,8 @@ var (
 	// 落ち着いたダークグレー（終点）
 	ColorModelineInactive = tcell.StyleDefault.
 				Foreground(tcell.NewRGBColor(180, 180, 180)).
-		// Foreground(tcell.NewRGBColor(200, 200, 200)).
-		Background(tcell.NewRGBColor(32, 45, 65))
-		// Background(tcell.NewRGBColor(30, 35, 55))
-	/*
-		style6 := tcell.StyleDefault.
-			Background(tcell.NewRGBColor(32, 45, 65))
-	*/
+		// Background(tcell.NewRGBColor(32, 45, 65))
+		Background(tcell.NewRGBColor(38, 46, 70))
 
 	// Split leaf bar
 	ColorRightbar = ColorDefault.
