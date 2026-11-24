@@ -54,6 +54,9 @@ var (
 	ColorCursorLineColumnOverBackground = tcell.NewRGBColor(66, 30, 56)
 	// The line number of the cursor row.
 	ColorCursorLineNumberBackground = tcell.NewRGBColor(70, 70, 70)
+	// The line number area: the background of ColorLineNumber, for what is
+	// drawn on it with its own colours (see editorleaf.GutterMarks).
+	ColorLineNumberBackground = tcell.NewRGBColor(40, 40, 40)
 
 	// Spaces and tabs at the end of a line.
 	ColorTrailingWhitespaceBackground = tcell.NewRGBColor(120, 36, 36)
