@@ -65,6 +65,11 @@ var (
 	ColorMarkBackground     = tcell.NewRGBColor(52, 60, 150)
 	ColorLastMarkBackground = tcell.NewRGBColor(176, 120, 0)
 
+	// The cursor. It has a color of its own, bright, because a terminal that
+	// draws the cursor in the colors of the text under it (reverse video)
+	// shows a dark block over dark text.
+	// ColorCursor = tcell.NewRGBColor(210, 210, 210)
+
 	// The cursors of the multicursor mode.
 	ColorMultiCursorForeground = tcell.NewRGBColor(0, 0, 0)
 	ColorMultiCursorBackground = tcell.NewRGBColor(0, 190, 190)
@@ -190,6 +195,10 @@ var (
 	ColorLastMark = ColorDefault.Background(ColorLastMarkBackground)
 )
 
+// jsKeywordColor is the color of the keywords of JavaScript (the same as the
+// keywords of Go).
+var jsKeywordColor = ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)) // #569CD6
+
 // --- Colors by node type (syntax highlighting) ---
 var CodeColors = map[string]tcell.Style{
 	// Go
@@ -228,6 +237,50 @@ var CodeColors = map[string]tcell.Style{
 	"chan":        ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)), // #569CD6
 	"go":          ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)), // #569CD6
 	"defer":       ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)), // #569CD6
+
+	// JavaScript: the keywords that Go does not have (the ones they share,
+	// var const if else switch case default for break continue return import,
+	// are above), and the literals. The template literal is colored by the
+	// parser itself (language/treesitter/javascript.go), because the code of
+	// its ${...} must not be painted as a string.
+	"function":   jsKeywordColor,
+	"class":      jsKeywordColor,
+	"let":        jsKeywordColor,
+	"new":        jsKeywordColor,
+	"delete":     jsKeywordColor,
+	"typeof":     jsKeywordColor,
+	"instanceof": jsKeywordColor,
+	"void":       jsKeywordColor,
+	"in":         jsKeywordColor,
+	"of":         jsKeywordColor,
+	"do":         jsKeywordColor,
+	"while":      jsKeywordColor,
+	"try":        jsKeywordColor,
+	"catch":      jsKeywordColor,
+	"finally":    jsKeywordColor,
+	"throw":      jsKeywordColor,
+	"async":      jsKeywordColor,
+	"await":      jsKeywordColor,
+	"yield":      jsKeywordColor,
+	"extends":    jsKeywordColor,
+	"static":     jsKeywordColor,
+	"get":        jsKeywordColor,
+	"set":        jsKeywordColor,
+	"export":     jsKeywordColor,
+	"from":       jsKeywordColor,
+	"as":         jsKeywordColor,
+	"with":       jsKeywordColor,
+	"debugger":   jsKeywordColor,
+	"this":       jsKeywordColor,
+	"super":      jsKeywordColor,
+	"true":       jsKeywordColor,
+	"false":      jsKeywordColor,
+	"null":       jsKeywordColor,
+	"undefined":  jsKeywordColor,
+
+	// A regular expression literal (#d16969) and the #! line (as a comment).
+	"regex":          ColorDefault.Foreground(tcell.NewRGBColor(209, 105, 105)),
+	"hash_bang_line": ColorDefault.Foreground(tcell.NewRGBColor(106, 153, 85)),
 
 	// その他 追加 キーワード
 	// "keyword":          ColorDefault.Foreground(tcell.NewRGBColor(197, 134, 192)), // Keyword: #c586c0
