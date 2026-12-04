@@ -50,6 +50,9 @@ var (
 
 	// The logical row that has the cursor.
 	ColorCursorLineBackground = tcell.NewRGBColor(46, 50, 62)
+
+	// The files that git ignores, in the file list of the explorer.
+	ColorExplorerGitIgnored = tcell.NewRGBColor(118, 118, 118)
 	// The same row, in the area beyond the recommended column width.
 	ColorCursorLineColumnOverBackground = tcell.NewRGBColor(66, 30, 56)
 	// The line number of the cursor row.
@@ -112,15 +115,22 @@ var (
 				Background(tcell.NewRGBColor(48, 66, 126))
 
 	// さらに暗くした落ち着いた青
-	ColorModeLineActive3 = tcell.StyleDefault.
-				Foreground(tcell.NewRGBColor(244, 244, 244)).
-				Background(tcell.NewRGBColor(41, 56, 105))
+	//ColorModeLineActive3 = tcell.StyleDefault.
+	//			Foreground(tcell.NewRGBColor(244, 244, 244)).
+	//			Background(tcell.NewRGBColor(41, 56, 105))
 
 	// 青からダークグレーへの中間色（背景をわずかに青みがかった暗色にし、文字色を馴染ませる）
-	ColorModeLineActive4 = tcell.StyleDefault.
-				Foreground(tcell.NewRGBColor(244, 244, 244)).
-		// Foreground(tcell.NewRGBColor(210, 218, 230)).
-		Background(tcell.NewRGBColor(38, 46, 70))
+	//ColorModeLineActive4 = tcell.StyleDefault.
+	//			Foreground(tcell.NewRGBColor(244, 244, 244)).
+	// Foreground(tcell.NewRGBColor(210, 218, 230)).
+	//	Background(tcell.NewRGBColor(38, 46, 70))
+
+	// The mark of a file that was deleted on disk.
+	// ColorModeLineDeleted = ColorModeLineActive2.
+	// Foreground(tcell.NewRGBColor(255, 255, 255)).
+	//	Foreground(tcell.NewRGBColor(178, 34, 34)) // .
+	// Bold(true)
+	ColorModeLineDeleted = tcell.NewRGBColor(178, 34, 34)
 
 	// 落ち着いたダークグレー（終点）
 	ColorModelineInactive = tcell.StyleDefault.
@@ -183,6 +193,7 @@ var (
 	ColorMarkContinue = ColorDefault.Foreground(tcell.NewRGBColor(47, 79, 79))
 	ColorMarkNewline  = ColorDefault.Foreground(tcell.NewRGBColor(47, 79, 79))
 	ColorMarkEOF      = ColorDefault.Foreground(tcell.NewRGBColor(138, 43, 226))
+	ColorMarkFold     = ColorDefault.Foreground(tcell.NewRGBColor(138, 43, 226)) // "..." after a folded row
 	ColorControlCode  = ColorDefault.Foreground(tcell.NewRGBColor(255, 0, 0))
 
 	// --- Search ---
@@ -307,6 +318,50 @@ var CodeColors = map[string]tcell.Style{
 	"link_destination":  ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)),           // String: #ce9178
 	"link_title":        ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)),           // String: #ce9178
 	"html_tag":          ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)),           // String: #ce9178
+
+	// HTML (language/treesitter/html.go): keyed "html."+node kind, so that
+	// the punctuation of the tags does not color the operators "<" and ">"
+	// of the other languages. The colors of VS Code (Dark+).
+	"html.tag_name":               ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)),  // #569CD6
+	"html.erroneous_end_tag_name": ColorDefault.Foreground(tcell.NewRGBColor(244, 71, 71)),   // an end tag without its start: #F44747
+	"html.attribute_name":         ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254)), // #9CDCFE
+	"html.attribute_value":        ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // #CE9178
+	"html.quoted_attribute_value": ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // with its quotes
+	"html.comment":                ColorDefault.Foreground(tcell.NewRGBColor(106, 153, 85)),  // #6A9955
+	"html.doctype":                ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)),  // <!DOCTYPE html>
+	"html.entity":                 ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)),  // &amp;
+	"html.<":                      ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)), // the brackets of the tags: #808080
+	"html.>":                      ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)),
+	"html.</":                     ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)),
+	"html./>":                     ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)),
+
+	// Org (language/org)
+	"org.level1":     ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)).Bold(true), // headlines, by level
+	"org.level2":     ColorDefault.Foreground(tcell.NewRGBColor(78, 201, 176)).Bold(true),
+	"org.level3":     ColorDefault.Foreground(tcell.NewRGBColor(220, 220, 170)).Bold(true),
+	"org.level4":     ColorDefault.Foreground(tcell.NewRGBColor(197, 134, 192)).Bold(true),
+	"org.todo":       ColorDefault.Foreground(tcell.NewRGBColor(244, 71, 71)).Bold(true),   // TODO keywords
+	"org.done":       ColorDefault.Foreground(tcell.NewRGBColor(106, 153, 85)).Bold(true),  // DONE keywords
+	"org.priority":   ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)).Bold(true), // [#A]
+	"org.tag":        ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254)),            // :tag:
+	"org.special":    ColorDefault.Foreground(tcell.NewRGBColor(197, 134, 192)),            // SCHEDULED: ...
+	"org.date":       ColorDefault.Foreground(tcell.NewRGBColor(181, 206, 168)),            // <2026-12-03 Thu>
+	"org.meta":       ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)),            // #+KEYWORD:, #+BEGIN_
+	"org.meta.value": ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)),
+	"org.block":      ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // the lines of a block, : fixed width
+	"org.comment":    ColorDefault.Foreground(tcell.NewRGBColor(106, 153, 85)),
+	"org.drawer":     ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)), // :PROPERTIES: :END:
+	"org.property":   ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254)), // :KEY:
+	"org.table":      ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)),
+	"org.list":       ColorDefault.Foreground(tcell.NewRGBColor(215, 186, 125)), // bullets
+	"org.checkbox":   ColorDefault.Foreground(tcell.NewRGBColor(215, 186, 125)).Bold(true),
+	"org.bold":       ColorDefault.Bold(true),
+	"org.italic":     ColorDefault.Italic(true),
+	"org.underline":  ColorDefault.Underline(true),
+	"org.verbatim":   ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // =verbatim=
+	"org.code":       ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // ~code~
+	"org.strike":     ColorDefault.StrikeThrough(true),
+	"org.link":       ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)).Underline(true),
 
 	// "default": ColorDefault,
 }
