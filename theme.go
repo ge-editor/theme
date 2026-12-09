@@ -210,6 +210,17 @@ var (
 // keywords of Go).
 var jsKeywordColor = ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)) // #569CD6
 
+// The colors of C and C++ (the "c." keys of CodeColors).
+var (
+	cKeywordColor   = ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214))  // #569CD6
+	cDirectiveColor = ColorDefault.Foreground(tcell.NewRGBColor(197, 134, 192)) // #C586C0
+	cStringColor    = ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)) // #CE9178
+	cCommentColor   = ColorDefault.Foreground(tcell.NewRGBColor(106, 153, 85))  // #6A9955
+
+	// The variables of PHP ($name), which are colored: #9CDCFE.
+	phpVariableColor = ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254))
+)
+
 // --- Colors by node type (syntax highlighting) ---
 var CodeColors = map[string]tcell.Style{
 	// Go
@@ -334,6 +345,203 @@ var CodeColors = map[string]tcell.Style{
 	"html.>":                      ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)),
 	"html.</":                     ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)),
 	"html./>":                     ColorDefault.Foreground(tcell.NewRGBColor(128, 128, 128)),
+
+	// C and C++ (language/treesitter/c.go): keyed "c."+node kind, so that
+	// the keywords that other languages share (enum, class ...) are not
+	// colored there. The colors of VS Code (Dark+).
+	"c.comment":            cCommentColor,
+	"c.string_literal":     cStringColor,
+	"c.char_literal":       cStringColor,
+	"c.raw_string_literal": cStringColor,
+	"c.system_lib_string":  cStringColor, // <stdio.h>
+
+	// The preprocessor: #C586C0.
+	"c.#include":          cDirectiveColor,
+	"c.#define":           cDirectiveColor,
+	"c.#if":               cDirectiveColor,
+	"c.#ifdef":            cDirectiveColor,
+	"c.#ifndef":           cDirectiveColor,
+	"c.#elif":             cDirectiveColor,
+	"c.#elifdef":          cDirectiveColor,
+	"c.#elifndef":         cDirectiveColor,
+	"c.#else":             cDirectiveColor,
+	"c.#endif":            cDirectiveColor,
+	"c.preproc_directive": cDirectiveColor, // #pragma, #error, #line ...
+	"c.defined":           cDirectiveColor,
+
+	// The keywords of C, and the types that are keywords.
+	"c.primitive_type": cKeywordColor, // int, char, size_t ...
+	"c.signed":         cKeywordColor,
+	"c.unsigned":       cKeywordColor,
+	"c.long":           cKeywordColor,
+	"c.short":          cKeywordColor,
+	"c.if":             cKeywordColor,
+	"c.else":           cKeywordColor,
+	"c.for":            cKeywordColor,
+	"c.while":          cKeywordColor,
+	"c.do":             cKeywordColor,
+	"c.switch":         cKeywordColor,
+	"c.case":           cKeywordColor,
+	"c.default":        cKeywordColor,
+	"c.break":          cKeywordColor,
+	"c.continue":       cKeywordColor,
+	"c.goto":           cKeywordColor,
+	"c.return":         cKeywordColor,
+	"c.struct":         cKeywordColor,
+	"c.union":          cKeywordColor,
+	"c.enum":           cKeywordColor,
+	"c.typedef":        cKeywordColor,
+	"c.static":         cKeywordColor,
+	"c.extern":         cKeywordColor,
+	"c.const":          cKeywordColor,
+	"c.volatile":       cKeywordColor,
+	"c.restrict":       cKeywordColor,
+	"c.__restrict__":   cKeywordColor,
+	"c._Atomic":        cKeywordColor,
+	"c._Noreturn":      cKeywordColor,
+	"c.noreturn":       cKeywordColor,
+	"c.inline":         cKeywordColor,
+	"c.__inline":       cKeywordColor,
+	"c.__inline__":     cKeywordColor,
+	"c.register":       cKeywordColor,
+	"c.auto":           cKeywordColor,
+	"c.thread_local":   cKeywordColor,
+	"c._Thread_local":  cKeywordColor,
+	"c.__thread":       cKeywordColor,
+	"c.constexpr":      cKeywordColor,
+	"c.sizeof":         cKeywordColor,
+	"c.offsetof":       cKeywordColor,
+	"c._Alignof":       cKeywordColor,
+	"c.alignof":        cKeywordColor,
+	"c._alignof":       cKeywordColor,
+	"c.__alignof__":    cKeywordColor,
+	"c._Generic":       cKeywordColor,
+	"c.__attribute__":  cKeywordColor,
+	"c.__extension__":  cKeywordColor,
+	"c.asm":            cKeywordColor,
+	"c.__asm__":        cKeywordColor,
+	"c.true":           cKeywordColor,
+	"c.false":          cKeywordColor,
+	"c.null":           cKeywordColor, // NULL
+
+	// The keywords of C++.
+	"c.class":         cKeywordColor,
+	"c.namespace":     cKeywordColor,
+	"c.template":      cKeywordColor,
+	"c.typename":      cKeywordColor,
+	"c.public":        cKeywordColor,
+	"c.private":       cKeywordColor,
+	"c.protected":     cKeywordColor,
+	"c.virtual":       cKeywordColor,
+	"c.override":      cKeywordColor,
+	"c.final":         cKeywordColor,
+	"c.explicit":      cKeywordColor,
+	"c.friend":        cKeywordColor,
+	"c.using":         cKeywordColor,
+	"c.operator":      cKeywordColor,
+	"c.new":           cKeywordColor,
+	"c.delete":        cKeywordColor,
+	"c.mutable":       cKeywordColor,
+	"c.consteval":     cKeywordColor,
+	"c.constinit":     cKeywordColor,
+	"c.noexcept":      cKeywordColor,
+	"c.throw":         cKeywordColor,
+	"c.try":           cKeywordColor,
+	"c.catch":         cKeywordColor,
+	"c.decltype":      cKeywordColor,
+	"c.static_assert": cKeywordColor,
+	"c.concept":       cKeywordColor,
+	"c.requires":      cKeywordColor,
+	"c.co_await":      cKeywordColor,
+	"c.co_return":     cKeywordColor,
+	"c.co_yield":      cKeywordColor,
+	"c.export":        cKeywordColor,
+	"c.import":        cKeywordColor,
+	"c.module":        cKeywordColor,
+	"c.this":          cKeywordColor,
+	"c.nullptr":       cKeywordColor,
+
+	// PHP (language/treesitter/php.go): keyed "php."+node kind, like C. The
+	// text of the double-quoted strings and heredocs is colored by the
+	// parser with "php.string", around the code inside them.
+	"php.comment":        cCommentColor,
+	"php.string":         cStringColor, // 'single quoted'
+	"php.nowdoc":         cStringColor,
+	"php.variable_name":  phpVariableColor, // $name, also inside a string
+	"php.php_tag":        cKeywordColor,    // <?php <?=
+	"php.?>":             cKeywordColor,
+	"php.primitive_type": cKeywordColor, // int, string, void ...
+	"php.cast_type":      cKeywordColor, // (int)
+	"php.boolean":        cKeywordColor,
+	"php.null":           cKeywordColor,
+
+	"php.function":     cKeywordColor,
+	"php.fn":           cKeywordColor,
+	"php.class":        cKeywordColor,
+	"php.interface":    cKeywordColor,
+	"php.trait":        cKeywordColor,
+	"php.enum":         cKeywordColor,
+	"php.extends":      cKeywordColor,
+	"php.implements":   cKeywordColor,
+	"php.namespace":    cKeywordColor,
+	"php.use":          cKeywordColor,
+	"php.as":           cKeywordColor,
+	"php.insteadof":    cKeywordColor,
+	"php.new":          cKeywordColor,
+	"php.clone":        cKeywordColor,
+	"php.instanceof":   cKeywordColor,
+	"php.public":       cKeywordColor,
+	"php.protected":    cKeywordColor,
+	"php.private":      cKeywordColor,
+	"php.static":       cKeywordColor,
+	"php.abstract":     cKeywordColor,
+	"php.final":        cKeywordColor,
+	"php.readonly":     cKeywordColor,
+	"php.const":        cKeywordColor,
+	"php.var":          cKeywordColor,
+	"php.global":       cKeywordColor,
+	"php.if":           cKeywordColor,
+	"php.else":         cKeywordColor,
+	"php.elseif":       cKeywordColor,
+	"php.endif":        cKeywordColor,
+	"php.switch":       cKeywordColor,
+	"php.endswitch":    cKeywordColor,
+	"php.case":         cKeywordColor,
+	"php.default":      cKeywordColor,
+	"php.match":        cKeywordColor,
+	"php.for":          cKeywordColor,
+	"php.endfor":       cKeywordColor,
+	"php.foreach":      cKeywordColor,
+	"php.endforeach":   cKeywordColor,
+	"php.while":        cKeywordColor,
+	"php.endwhile":     cKeywordColor,
+	"php.do":           cKeywordColor,
+	"php.break":        cKeywordColor,
+	"php.continue":     cKeywordColor,
+	"php.goto":         cKeywordColor,
+	"php.return":       cKeywordColor,
+	"php.yield":        cKeywordColor,
+	"php.try":          cKeywordColor,
+	"php.catch":        cKeywordColor,
+	"php.finally":      cKeywordColor,
+	"php.throw":        cKeywordColor,
+	"php.echo":         cKeywordColor,
+	"php.print":        cKeywordColor,
+	"php.unset":        cKeywordColor,
+	"php.isset":        cKeywordColor,
+	"php.empty":        cKeywordColor,
+	"php.list":         cKeywordColor,
+	"php.array":        cKeywordColor,
+	"php.declare":      cKeywordColor,
+	"php.enddeclare":   cKeywordColor,
+	"php.require":      cKeywordColor,
+	"php.require_once": cKeywordColor,
+	"php.include":      cKeywordColor,
+	"php.include_once": cKeywordColor,
+	"php.and":          cKeywordColor,
+	"php.or":           cKeywordColor,
+	"php.xor":          cKeywordColor,
+	"php.exit":         cKeywordColor,
 
 	// Org (language/org)
 	"org.level1":     ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)).Bold(true), // headlines, by level
