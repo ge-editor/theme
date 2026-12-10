@@ -219,6 +219,13 @@ var (
 
 	// The variables of PHP ($name), which are colored: #9CDCFE.
 	phpVariableColor = ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254))
+
+	// The colors of CSS and SCSS (the "css." keys of CodeColors).
+	cssSelectorColor = ColorDefault.Foreground(tcell.NewRGBColor(215, 186, 125)) // tags, classes, ids: #D7BA7D
+	cssPropertyColor = ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254)) // #9CDCFE
+	cssValueColor    = ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)) // #CE9178
+	cssNumberColor   = ColorDefault.Foreground(tcell.NewRGBColor(181, 206, 168)) // with its unit: #B5CEA8
+	cssFunctionColor = ColorDefault.Foreground(tcell.NewRGBColor(220, 220, 170)) // #DCDCAA
 )
 
 // --- Colors by node type (syntax highlighting) ---
@@ -542,6 +549,71 @@ var CodeColors = map[string]tcell.Style{
 	"php.or":           cKeywordColor,
 	"php.xor":          cKeywordColor,
 	"php.exit":         cKeywordColor,
+
+	// CSS and SCSS (language/treesitter/css.go): keyed "css."+node kind,
+	// like C. "css.variable" and "css.mixin_name" are given by the parser
+	// (a $name: of SCSS, and the name of a @mixin, @function or @include).
+	"css.comment":            cCommentColor,
+	"css.js_comment":         cCommentColor, // // of SCSS
+	"css.tag_name":           cssSelectorColor,
+	"css.class_name":         cssSelectorColor,
+	"css.id_name":            cssSelectorColor,
+	"css.namespace_name":     cssSelectorColor,
+	"css.nesting_selector":   cssSelectorColor, // &
+	"css.universal_selector": cssSelectorColor, // *
+	"css.placeholder":        cssSelectorColor, // %name of SCSS
+	"css..":                  cssSelectorColor, // .class
+	"css.#":                  cssSelectorColor, // #id (the parser leaves the # of #fafafa to the value)
+	"css.::":                 cssSelectorColor, // ::before
+	"css.property_name":      cssPropertyColor,
+	"css.feature_name":       cssPropertyColor, // (max-width: ...)
+	"css.attribute_name":     cssPropertyColor, // [href]
+	"css.variable":           cssPropertyColor, // $name of SCSS
+	"css.plain_value":        cssValueColor,    // red, none, solid ...
+	"css.color_value":        cssValueColor,    // #fafafa
+	"css.string_value":       cssValueColor,
+	"css.grid_value":         cssValueColor,
+	"css.integer_value":      cssNumberColor,
+	"css.float_value":        cssNumberColor,
+	"css.function_name":      cssFunctionColor, // calc(, url(, rgba(
+	"css.keyframes_name":     cssFunctionColor,
+	"css.mixin_name":         cssFunctionColor,
+	"css.important":          cKeywordColor, // !important
+	"css.keyword_query":      cKeywordColor, // screen, print
+	"css.and":                cKeywordColor,
+	"css.or":                 cKeywordColor,
+	"css.not":                cKeywordColor,
+	"css.only":               cKeywordColor,
+	"css.of":                 cKeywordColor,
+	"css.from":               cKeywordColor, // @keyframes, @for
+	"css.to":                 cKeywordColor,
+	"css.through":            cKeywordColor,
+	"css.in":                 cKeywordColor,
+	"css.if":                 cKeywordColor,   // @else if
+	"css.at_keyword":         cDirectiveColor, // an at-rule the grammar does not know: @font-face, @layer ...
+	"css.@charset":           cDirectiveColor,
+	"css.@import":            cDirectiveColor,
+	"css.@keyframes":         cDirectiveColor,
+	"css.@media":             cDirectiveColor,
+	"css.@namespace":         cDirectiveColor,
+	"css.@scope":             cDirectiveColor,
+	"css.@supports":          cDirectiveColor,
+	"css.@use":               cDirectiveColor, // the at-rules of SCSS
+	"css.@forward":           cDirectiveColor,
+	"css.@mixin":             cDirectiveColor,
+	"css.@include":           cDirectiveColor,
+	"css.@function":          cDirectiveColor,
+	"css.@return":            cDirectiveColor,
+	"css.@extend":            cDirectiveColor,
+	"css.@if":                cDirectiveColor,
+	"css.@else":              cDirectiveColor,
+	"css.@each":              cDirectiveColor,
+	"css.@for":               cDirectiveColor,
+	"css.@while":             cDirectiveColor,
+	"css.@at-root":           cDirectiveColor,
+	"css.@debug":             cDirectiveColor,
+	"css.@warn":              cDirectiveColor,
+	"css.@error":             cDirectiveColor,
 
 	// Org (language/org)
 	"org.level1":     ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)).Bold(true), // headlines, by level
