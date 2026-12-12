@@ -9,12 +9,10 @@ import (
 
 // --- Special characters ---
 const (
-	MarkTab       = '»'
-	MarkNewline   = '¬'
-	LF_WIDTH      = 1
-	MarkEOF       = '~'
-	MarkEOF_WIDTH = 1
-	MarkContinue  = '⁃'
+	MarkTab      = '»'
+	MarkNewline  = '¬'
+	MarkEOF      = '~'
+	MarkContinue = '⁃'
 
 	Ellipsis       = '…'
 	Ellipsis_WIDTH = 2
@@ -68,11 +66,6 @@ var (
 	ColorMarkBackground     = tcell.NewRGBColor(52, 60, 150)
 	ColorLastMarkBackground = tcell.NewRGBColor(176, 120, 0)
 
-	// The cursor. It has a color of its own, bright, because a terminal that
-	// draws the cursor in the colors of the text under it (reverse video)
-	// shows a dark block over dark text.
-	// ColorCursor = tcell.NewRGBColor(210, 210, 210)
-
 	// The cursors of the multicursor mode.
 	ColorMultiCursorForeground = tcell.NewRGBColor(0, 0, 0)
 	ColorMultiCursorBackground = tcell.NewRGBColor(0, 190, 190)
@@ -96,66 +89,23 @@ var (
 	ColorColumnLimitOverflowBackground = tcell.NewRGBColor(44, 10, 33)
 
 	// --- Mode line ---
-	/* 	ColorModeLineActive = tcell.StyleDefault.
-	   				Foreground(tcell.NewRGBColor(0, 0, 0)).
-	   				Background(tcell.NewRGBColor(10, 173, 169))
-
-	   	ColorModelineInactive = ColorDefault.
-	   				Foreground(tcell.NewRGBColor(119, 136, 153)).
-	   				Reverse(true)
-	*/
-	// 明るめの青（起点）
-	ColorModeLineActive1 = tcell.StyleDefault.
+	// lighter blue (start)
+	ColorModeLineActive = tcell.StyleDefault.
 				Foreground(tcell.NewRGBColor(244, 244, 244)).
 				Background(tcell.NewRGBColor(55, 76, 147))
 
-	// 少しトーンを落とした青
-	ColorModeLineActive2 = tcell.StyleDefault.
-				Foreground(tcell.NewRGBColor(244, 244, 244)).
-				Background(tcell.NewRGBColor(48, 66, 126))
-
-	// さらに暗くした落ち着いた青
-	//ColorModeLineActive3 = tcell.StyleDefault.
-	//			Foreground(tcell.NewRGBColor(244, 244, 244)).
-	//			Background(tcell.NewRGBColor(41, 56, 105))
-
-	// 青からダークグレーへの中間色（背景をわずかに青みがかった暗色にし、文字色を馴染ませる）
-	//ColorModeLineActive4 = tcell.StyleDefault.
-	//			Foreground(tcell.NewRGBColor(244, 244, 244)).
-	// Foreground(tcell.NewRGBColor(210, 218, 230)).
-	//	Background(tcell.NewRGBColor(38, 46, 70))
-
 	// The mark of a file that was deleted on disk.
-	// ColorModeLineDeleted = ColorModeLineActive2.
-	// Foreground(tcell.NewRGBColor(255, 255, 255)).
-	//	Foreground(tcell.NewRGBColor(178, 34, 34)) // .
-	// Bold(true)
 	ColorModeLineDeleted = tcell.NewRGBColor(178, 34, 34)
 
-	// 落ち着いたダークグレー（終点）
+	// muted dark gray (end)
 	ColorModelineInactive = tcell.StyleDefault.
 				Foreground(tcell.NewRGBColor(180, 180, 180)).
-		// Background(tcell.NewRGBColor(32, 45, 65))
-		Background(tcell.NewRGBColor(38, 46, 70))
+				Background(tcell.NewRGBColor(38, 46, 70))
 
 	// Split leaf bar
 	ColorRightbar = ColorDefault.
 			Foreground(tcell.NewRGBColor(128, 128, 128)).
 			Background(tcell.NewRGBColor(28, 28, 28))
-
-	/* // Line numbers
-	ColorLineNumber = ColorDefault.
-			Foreground(tcell.NewRGBColor(128, 128, 128)).
-			Background(tcell.NewRGBColor(40, 40, 40))
-		// Background(tcell.NewRGBColor(51, 51, 51))
-		// Background(tcell.NewRGBColor(32, 32, 32))
-
-	ColorLineNumberOnEvenPage = ColorDefault.
-					Foreground(tcell.NewRGBColor(152, 168, 164)).
-					Background(tcell.NewRGBColor(40, 40, 40))
-		// Background(tcell.NewRGBColor(51, 51, 51))
-		// Background(tcell.NewRGBColor(32, 32, 32))
-	*/
 
 	// Line numbers
 	ColorLineNumber = ColorDefault.
@@ -168,13 +118,11 @@ var (
 
 	ColorEchoLine = ColorDefault.
 			Foreground(tcell.NewRGBColor(168, 168, 168)).
-		//Background(tcell.NewRGBColor(40, 40, 40))
-		Background(tcell.NewRGBColor(30, 35, 55))
+			Background(tcell.NewRGBColor(30, 35, 55))
 
 	// Echo message styles retain the echo line background and change its foreground.
-	ColorEchoBlue  = ColorEchoLine.Foreground(tcell.NewRGBColor(86, 156, 214))
-	ColorEchoGreen = ColorEchoLine.Foreground(tcell.NewRGBColor(106, 153, 85))
-	// ColorEchoLine.Foreground(tcell.NewRGBColor(85, 220, 71))
+	ColorEchoBlue   = ColorEchoLine.Foreground(tcell.NewRGBColor(86, 156, 214))
+	ColorEchoGreen  = ColorEchoLine.Foreground(tcell.NewRGBColor(106, 153, 85))
 	ColorEchoYellow = ColorEchoLine.Foreground(tcell.NewRGBColor(220, 220, 170))
 	ColorEchoRed    = ColorEchoLine.Foreground(tcell.NewRGBColor(244, 71, 71))
 
@@ -189,7 +137,6 @@ var (
 
 	// --- Special characters, whitespace, and control characters ---
 	ColorTab          = ColorDefault.Foreground(tcell.NewRGBColor(47, 79, 79))
-	ColorSpace        = ColorDefault.Background(tcell.NewRGBColor(47, 79, 79))
 	ColorMarkContinue = ColorDefault.Foreground(tcell.NewRGBColor(47, 79, 79))
 	ColorMarkNewline  = ColorDefault.Foreground(tcell.NewRGBColor(47, 79, 79))
 	ColorMarkEOF      = ColorDefault.Foreground(tcell.NewRGBColor(138, 43, 226))
@@ -197,7 +144,6 @@ var (
 	ColorControlCode  = ColorDefault.Foreground(tcell.NewRGBColor(255, 0, 0))
 
 	// --- Search ---
-	ColorFind                = ColorDefault.Foreground(tcell.NewRGBColor(255, 0, 0))
 	ColorSearchFound         = ColorDefault.Background(tcell.NewRGBColor(0, 100, 0))
 	ColorSearchFoundOnCursor = ColorDefault.Background(tcell.NewRGBColor(255, 69, 0))
 
@@ -234,13 +180,9 @@ var CodeColors = map[string]tcell.Style{
 	"interpreted_string_literal": ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // String: #ce9178
 	"comment":                    ColorDefault.Foreground(tcell.NewRGBColor(106, 153, 85)),  // Comment: #6a9955
 	"url":                        ColorDefault.Foreground(tcell.NewRGBColor(78, 201, 176)),  // URL / type: #4ec9b0
-	// "identifier":                 ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254)), // Identifier / variable: #9cdcfe
-	"string": ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // String: #ce9178
-	// "number":                     ColorDefault.Foreground(tcell.NewRGBColor(181, 206, 168)), // Number: #b5cea8
-	// "int_literal":                ColorDefault.Foreground(tcell.NewRGBColor(181, 206, 168)), // Integer literal: #b5cea8
-	// "slice_type":                 ColorDefault.Foreground(tcell.NewRGBColor(78, 201, 176)),  // Type: #4ec9b0
+	"string":                     ColorDefault.Foreground(tcell.NewRGBColor(206, 145, 120)), // String: #ce9178
 
-	// Go言語（Go言語仕様で定義されている25個の予約語
+	// Go (the 25 keywords defined in the Go language specification)
 	"var":         ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)), // #569CD6
 	"const":       ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)), // #569CD6
 	"func":        ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)), // #569CD6
@@ -311,15 +253,7 @@ var CodeColors = map[string]tcell.Style{
 	"regex":          ColorDefault.Foreground(tcell.NewRGBColor(209, 105, 105)),
 	"hash_bang_line": ColorDefault.Foreground(tcell.NewRGBColor(106, 153, 85)),
 
-	// その他 追加 キーワード
-	// "keyword":          ColorDefault.Foreground(tcell.NewRGBColor(197, 134, 192)), // Keyword: #c586c0
-	// "function":         ColorDefault.Foreground(tcell.NewRGBColor(220, 220, 170)), // Function: #dcdcaa
-	// "boolean":          ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)),  // Boolean: #569cd6
-	// "field_identifier": ColorDefault.Foreground(tcell.NewRGBColor(156, 220, 254)), // Field: #9cdcfe
-	// "operator":         ColorDefault.Foreground(tcell.NewRGBColor(212, 212, 212)), // Operator: #d4d4d4
-
-	// HUNG UP
-	// "escape_sequence":  ColorDefault.Foreground(tcell.NewRGBColor(215, 186, 125)), // Escape: #d7ba7d
+	// "escape_sequence" is not listed because coloring it caused a hang.
 
 	// Markdown
 	"atx_heading":       ColorDefault.Foreground(tcell.NewRGBColor(86, 156, 214)).Bold(true), // String: #569CD6
